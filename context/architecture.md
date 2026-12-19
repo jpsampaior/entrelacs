@@ -519,7 +519,7 @@ protection; the repository is public, so both are available):
 - No required approvals (single author; a required approval would
   block every merge).
 
-PRs are merged one at a time (squash). Every change that reaches
+PRs are merged one at a time (rebase merge, keeping one commit per subject). Every change that reaches
 `master` has passed the jobs for the side it touched. The rule is
 created right after PR #1 merges, when the `ci` check exists.
 
