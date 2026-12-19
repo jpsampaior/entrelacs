@@ -38,10 +38,10 @@ were inserted.
 | 9    | #13    | api  | 16:40  | 16:41  |
 | 10   | #14    | web  | 16:45  | 16:46  |
 | 11   | #15    | web  | 16:48  | 16:51  |
-| 12   | #16    | repo | 16:58  | 16:55  |
+| 12   | #16    | repo | 16:55  | 17:08  |
 | review | #17  | repo | 17:10  | 17:36  |
 | 13   | #18    | web  | 17:33  | 17:36 (after the timebox) |
-| 14   | next   | repo | delivery PR with `delivery.md` | open |
+| 14   | #19    | repo | 17:37  | open (delivery PR) |
 
 ## Completed
 

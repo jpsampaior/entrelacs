@@ -100,7 +100,7 @@ Backend, frontend and repo changes never share a PR; #18 also updates the `conte
 
 ## Time
 
-Work started at 15:15 UTC. The last feature PR merged at 16:51 UTC and the README PR (#16) right after; times come from GitHub. Wall-clock time includes installing WSL, reinstalling Docker Desktop and a reboot. The brand redesign (#18) was done afterwards, at the author's request, outside the 4-hour timebox. The full log is in `context/progress-tracker.md`.
+Work started at 15:15 UTC. The last feature PR (#15) merged at 16:51 UTC and the README PR (#16) at 17:08 UTC; times come from GitHub. Wall-clock time includes installing WSL, reinstalling Docker Desktop and a reboot. The brand redesign (#18) was done afterwards, at the author's request, outside the 4-hour timebox. The full log is in `context/progress-tracker.md`.
 
 ## AI usage
 
