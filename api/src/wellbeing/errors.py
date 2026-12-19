@@ -53,6 +53,24 @@ class ForbiddenError(AppError):
         )
 
 
+class NoDraftError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            status.HTTP_409_CONFLICT,
+            ErrorCode.NO_DRAFT,
+            "There is no draft to submit. It may already be submitted.",
+        )
+
+
+class IncompleteCheckinError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            ErrorCode.INCOMPLETE_CHECKIN,
+            "Answer all three questions before submitting.",
+        )
+
+
 class NotFoundError(AppError):
     def __init__(self) -> None:
         super().__init__(status.HTTP_404_NOT_FOUND, ErrorCode.NOT_FOUND, "Not found.")
