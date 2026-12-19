@@ -316,7 +316,7 @@ reviewed and merged one at a time.
   unrelated changes.
 - **Merging:** only with `ci` green and the branch up to date with
   `master` (enforced by the `master` rule in `architecture.md`).
-  Merge method: squash, with the PR title as the commit message.
+  Merge method: rebase merge, so each PR keeps its commits (one per subject).
 - A fix found after a PR is merged goes in a new small PR (or in
   the next one when it belongs to it), never in a force-push to
   `master`.
