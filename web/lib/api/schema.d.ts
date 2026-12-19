@@ -124,6 +124,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reports/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Summary */
+        get: operations["get_summary_api_reports_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/teams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Teams */
+        get: operations["list_teams_api_reports_teams_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -250,6 +284,45 @@ export interface components {
             role: components["schemas"]["UserRole"];
             /** Teamname */
             teamName: string | null;
+        };
+        /** ReportScope */
+        ReportScope: {
+            /** Name */
+            name: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "organization" | "team";
+        };
+        /**
+         * ReportSummary
+         * @description Aggregates only: never ids, names or answers of individual employees.
+         */
+        ReportSummary: {
+            /** Averagescore */
+            averageScore: number | null;
+            /** Averagewithheld */
+            averageWithheld: boolean;
+            /** Eligibleemployees */
+            eligibleEmployees: number;
+            /** Participationpercent */
+            participationPercent: number | null;
+            /** Reportingmonth */
+            reportingMonth: string;
+            /** Respondents */
+            respondents: number;
+            scope: components["schemas"]["ReportScope"];
+        };
+        /** TeamOption */
+        TeamOption: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /**
          * UserRole
@@ -508,6 +581,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CheckinDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_summary_api_reports_summary_get: {
+        parameters: {
+            query?: {
+                teamId?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_teams_api_reports_teams_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamOption"][];
                 };
             };
             /** @description Validation Error */
