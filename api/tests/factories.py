@@ -1,7 +1,9 @@
 import uuid
 from datetime import UTC, datetime
 from decimal import Decimal
+from functools import cache
 
+from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
 from wellbeing.models import (
@@ -14,6 +16,12 @@ from wellbeing.models import (
 )
 
 FAKE_HASH = "not-a-real-hash"
+KNOWN_PLAINTEXT = "correct-horse-battery"
+
+
+@cache
+def known_hash() -> str:
+    return PasswordHash.recommended().hash(KNOWN_PLAINTEXT)
 
 
 def _unique(prefix: str) -> str:
@@ -34,12 +42,16 @@ def make_team(session: Session, organization: Organization) -> Team:
     return team
 
 
-def make_employee(session: Session, team: Team) -> User:
-    return _make_user(session, team.organization_id, UserRole.EMPLOYEE, team.id)
+def make_employee(session: Session, team: Team, can_log_in: bool = False) -> User:
+    return _make_user(
+        session, team.organization_id, UserRole.EMPLOYEE, team.id, can_log_in
+    )
 
 
-def make_hr(session: Session, organization: Organization) -> User:
-    return _make_user(session, organization.id, UserRole.HR, None)
+def make_hr(
+    session: Session, organization: Organization, can_log_in: bool = False
+) -> User:
+    return _make_user(session, organization.id, UserRole.HR, None, can_log_in)
 
 
 def _make_user(
@@ -47,10 +59,11 @@ def _make_user(
     organization_id: uuid.UUID,
     role: UserRole,
     team_id: uuid.UUID | None,
+    can_log_in: bool,
 ) -> User:
     user = User(
         email=f"{_unique('user')}@example.test",
-        password_hash=FAKE_HASH,
+        password_hash=known_hash() if can_log_in else FAKE_HASH,
         full_name="Test User",
         role=role,
         organization_id=organization_id,
