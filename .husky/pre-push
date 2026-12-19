@@ -1,0 +1,2 @@
+if [ -f web/package.json ]; then npm --prefix web run typecheck; fi
+if [ -f api/pyproject.toml ]; then uv run --directory api pyright; fi

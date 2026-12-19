@@ -1,0 +1,178 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql+psycopg://wellbeing:wellbeing-local-only@localhost:5432/wellbeing
+  JWT_SECRET: local-only-demo-secret-change-me-0123456789
+  SESSION_HOURS: "8"
+  COOKIE_SECURE: "false"
+  REPORTING_MONTH: "2026-12"
+  EXPOSE_DOCS: "true"
+  API_URL: http://localhost:8000
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.detect.outputs.api }}
+      web: ${{ steps.detect.outputs.web }}
+      repo: ${{ steps.detect.outputs.repo }}
+      e2e: ${{ steps.detect.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: detect
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only "$BASE_SHA" HEAD)
+          else
+            files=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git ls-files)
+          fi
+          changed() { printf '%s\n' "$files" | grep -qE "$1" && echo true || echo false; }
+          api=$(changed '^api/')
+          web=$(changed '^web/')
+          repo=$(changed '^[^/]+$|^\.github/|^\.husky/')
+          # Pushes to master check each existing side in full.
+          if [ "$EVENT" = "push" ]; then api=true; web=true; fi
+          [ -f api/pyproject.toml ] || api=false
+          [ -f web/package.json ] || web=false
+          e2e=false
+          if [ -d web/e2e ] && [ -n "$files" ]; then e2e=true; fi
+          {
+            echo "api=$api"
+            echo "web=$web"
+            echo "repo=$repo"
+            echo "e2e=$e2e"
+          } >> "$GITHUB_OUTPUT"
+
+  api:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      db:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: wellbeing
+          POSTGRES_PASSWORD: wellbeing-local-only
+          POSTGRES_DB: wellbeing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U wellbeing"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pyright
+      - run: uv run pytest
+
+  web:
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+
+  types:
+    needs: changes
+    # Backend PRs may leave types stale; the next frontend PR must regenerate them.
+    if: github.event_name == 'pull_request' && needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run gen:api
+        working-directory: web
+      - name: Generated API types are up to date
+        run: |
+          git status --porcelain web/lib/api
+          test -z "$(git status --porcelain web/lib/api)"
+
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: docker compose up -d --build --wait
+      - run: npm ci
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7
+
+  ci:
+    if: always()
+    needs: [changes, api, web, types, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in
+              failure|cancelled) exit 1 ;;
+            esac
+          done
