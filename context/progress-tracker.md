@@ -5,20 +5,21 @@ change.
 
 ## Current Phase
 
-- Foundations: repo tooling and API scaffold merged; web scaffold
-  and data model open with `ci` green.
+- Plan complete: PRs #1–#11 of the plan merged (GitHub #1–#15);
+  entry PR (plan #12) open for review.
 
 ## Current Goal
 
-- Verify the Docker path, merge the web scaffold and the data
-  model, then start the auth API.
+- Review of the entry PR by the author.
 
 ## Time Log
 
 Timebox: 4 hours including setup, tests and documentation.
 Specification time is not part of the timebox. Times in UTC on
-2026-12-19; work started at 15:15. GitHub numbers differ from the
-plan numbers because small fix PRs were inserted.
+2026-12-19 from GitHub; work started at 15:15. Wall-clock time
+includes installing WSL, reinstalling Docker Desktop and a reboot.
+GitHub numbers differ from the plan numbers because small fix PRs
+were inserted.
 
 | Plan | GitHub | Side | Opened | Merged |
 | ---- | ------ | ---- | ------ | ------ |
@@ -26,9 +27,18 @@ plan numbers because small fix PRs were inserted.
 | 2    | #2     | api  | 15:29  | 15:38  |
 | fix  | #3     | repo | 15:33  | 15:33  |
 | fix  | #4     | repo | 15:40  | 15:41  |
-| 3    | #5     | web  | 15:46  | —      |
-| 4    | #6     | api  | 16:02  | —      |
-| fix  | #7     | repo | —      | —      |
+| 3    | #5     | web  | 15:46  | 16:05  |
+| 4    | #6     | api  | 16:02  | 16:07  |
+| fix  | #7     | repo | 16:04  | 16:05  |
+| 5    | #8     | api  | 16:09  | 16:11  |
+| fix  | #9     | api  | 16:13  | 16:14  |
+| 6    | #10    | web  | 16:21  | 16:26  |
+| 7    | #11    | api  | 16:28  | 16:30  |
+| 8    | #12    | web  | 16:35  | 16:37  |
+| 9    | #13    | api  | 16:40  | 16:41  |
+| 10   | #14    | web  | 16:45  | 16:46  |
+| 11   | #15    | web  | 16:48  | 16:51  |
+| 12   | #16    | repo | 16:58  | open (entry PR) |
 
 ## Completed
 
@@ -38,22 +48,33 @@ plan numbers because small fix PRs were inserted.
   `.env.example`.
 - Plan #2: FastAPI scaffold, settings, error envelope, `/health`,
   OpenAPI export, Dockerfile, `api` service.
+- Plan #3: Next.js scaffold, brand tokens, fonts, providers,
+  generated API types, `/api` rewrite, Dockerfile.
+- Plan #4: data model, hand-written migration, constraint tests,
+  `scoring.py`, seed, migrations + seed on container start.
+- Plan #5: session auth (login, logout, me), role guards.
+- Plan #6: login page, route guards, app shell, global 401.
+- Plan #7: check-in draft upsert, submit, history, detail.
+- Plan #8: check-in form with autosave, result, history.
+- Plan #9: report aggregation, suppression, latest-per-employee
+  query, HR routes.
+- Plan #10: HR dashboard with team filter in the URL.
+- Plan #11: Playwright employee journey (desktop and 375px) and
+  the `e2e` CI job.
+- Plan #12: README; this tracker; entry PR.
 - Fixes: `setup-uv` pinned to a full tag; web lint-staged tasks
-  run from `web/`.
+  run from `web/`; pytest runs inside the API image.
 
 ## In Progress
 
-- Plan #3 (GitHub #5): web scaffold; `ci` green, Docker path not
-  yet verified.
-- Plan #4 (GitHub #6): data model, migration, `scoring.py`, seed;
-  `ci` green (database tests run in CI).
-- `DEMO_PASSWORD` in `.env.example` (GitHub #7), needed by the
-  seed on container start.
+- Entry PR open for review.
 
 ## Next Up
 
-- Plan #5 `feat/05-auth-api`, then #6–#12 in the order of the PR
-  plan in `ai-workflow-rules.md`.
+- Not done (out of scope or not reached): branch protection on
+  `master` (required `ci`, no force push) is not configured;
+  privacy mitigations listed in `project-overview.md` are not
+  implemented.
 
 ## Open Questions
 
@@ -122,8 +143,15 @@ plan numbers because small fix PRs were inserted.
   `partialPrefetching`; removed, since data loads in the browser.
 - shadcn 4 ships its own `cn` package instead of clsx +
   tailwind-merge.
-- Docker Desktop needed WSL on the dev machine; until it runs,
-  the Docker path is verified in CI only where CI covers it.
+- Docker Desktop needed WSL on the dev machine; after installing
+  WSL and reinstalling Docker the full stack was verified locally.
+- PRs are merged with **rebase merge**, not squash, to keep the
+  one-commit-per-subject history (author's request); the plan in
+  spec first said squash (now updated in `architecture.md` and `code-standards.md`).
+- SQLAlchemy 2.1 deprecates `select().distinct(col)`; the report
+  query uses `postgresql.distinct_on`.
+- Sign-out keeps the `["me"]` query (set to `null`) and removes the
+  rest: clearing the whole cache detached the guards' observer.
 
 - `astral-sh/setup-uv` publishes no floating major tag, so CI pins
   it to a full version (`v10.4.2`); other actions use majors.
@@ -152,3 +180,11 @@ plan numbers because small fix PRs were inserted.
   scaffold, web scaffold, data model, seed). Checked with ruff,
   pyright strict, pytest (locally and in CI), Next.js typecheck,
   lint and build, and a local run of the `/api` rewrite.
+- Claude Code (Opus 5.5): PRs #8–#16 (auth, check-ins, reports,
+  e2e, README). Checked with ruff, pyright strict, pytest (86
+  tests, locally, in the API image and in CI), Next.js typecheck,
+  lint, Prettier and build, the Playwright journey (locally and in
+  CI), and manual runs in the browser at 375px and desktop for
+  every screen (loading, empty, withheld, error and success
+  states). Bugs found by those checks and fixed: sign-out did not
+  redirect; `DISTINCT ON` deprecation; pytest inside the image.
