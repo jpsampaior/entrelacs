@@ -12,3 +12,12 @@ export function formatTime(date: Date): string {
     hour12: false,
   }).format(date)
 }
+
+export function formatMonth(reportingMonth: string): string {
+  const [year, month] = reportingMonth.split("-").map(Number)
+  return new Intl.DateTimeFormat("en", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year ?? 1970, (month ?? 1) - 1, 1)))
+}
