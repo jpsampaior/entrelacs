@@ -5,12 +5,12 @@ change.
 
 ## Current Phase
 
-- Plan complete: PRs #1–#11 of the plan merged (GitHub #1–#15);
-  entry PR (plan #12) open for review.
+- Delivered: every PR merged (GitHub #1–#18); the delivery PR,
+  which adds `delivery.md`, stays open for review.
 
 ## Current Goal
 
-- Review of the entry PR by the author.
+- Review of the delivery PR.
 
 ## Time Log
 
@@ -39,8 +39,9 @@ were inserted.
 | 10   | #14    | web  | 16:45  | 16:46  |
 | 11   | #15    | web  | 16:48  | 16:51  |
 | 12   | #16    | repo | 16:58  | 16:55  |
-| entry | #17   | repo | 17:10  | open (entry PR) |
-| 13   | next   | web  | after the timebox | brand redesign |
+| review | #17  | repo | 17:10  | 17:36  |
+| 13   | #18    | web  | 17:33  | 17:36 (after the timebox) |
+| 14   | next   | repo | delivery PR with `delivery.md` | open |
 
 ## Completed
 
@@ -76,7 +77,7 @@ were inserted.
 
 ## In Progress
 
-- Entry PR open for review.
+- Delivery PR open for review.
 
 ## Next Up
 
