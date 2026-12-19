@@ -283,6 +283,104 @@
         "title": "MeResponse",
         "type": "object"
       },
+      "ReportScope": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "organization",
+              "team"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ],
+        "title": "ReportScope",
+        "type": "object"
+      },
+      "ReportSummary": {
+        "description": "Aggregates only: never ids, names or answers of individual employees.",
+        "properties": {
+          "averageScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averagescore"
+          },
+          "averageWithheld": {
+            "title": "Averagewithheld",
+            "type": "boolean"
+          },
+          "eligibleEmployees": {
+            "title": "Eligibleemployees",
+            "type": "integer"
+          },
+          "participationPercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participationpercent"
+          },
+          "reportingMonth": {
+            "title": "Reportingmonth",
+            "type": "string"
+          },
+          "respondents": {
+            "title": "Respondents",
+            "type": "integer"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ReportScope"
+          }
+        },
+        "required": [
+          "reportingMonth",
+          "scope",
+          "eligibleEmployees",
+          "respondents",
+          "participationPercent",
+          "averageScore",
+          "averageWithheld"
+        ],
+        "title": "ReportSummary",
+        "type": "object"
+      },
+      "TeamOption": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "TeamOption",
+        "type": "object"
+      },
       "UserRole": {
         "enum": [
           "employee",
@@ -707,6 +805,125 @@
         "summary": "Get Checkin",
         "tags": [
           "checkins"
+        ]
+      }
+    },
+    "/api/reports/summary": {
+      "get": {
+        "operationId": "get_summary_api_reports_summary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "teamId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teamid"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Summary",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/reports/teams": {
+      "get": {
+        "operationId": "list_teams_api_reports_teams_get",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamOption"
+                  },
+                  "title": "Response List Teams Api Reports Teams Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Teams",
+        "tags": [
+          "reports"
         ]
       }
     },
