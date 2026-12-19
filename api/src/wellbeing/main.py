@@ -3,6 +3,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from wellbeing.auth.router import router as auth_router
 from wellbeing.config import Settings, load_settings
 from wellbeing.db import create_db_engine, create_session_factory
 from wellbeing.errors import register_error_handlers
@@ -26,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         create_db_engine(settings.database_url)
     )
     register_error_handlers(app)
+    app.include_router(auth_router)
 
     @app.get("/health")
     def health() -> HealthResponse:
