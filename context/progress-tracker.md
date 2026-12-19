@@ -5,55 +5,55 @@ change.
 
 ## Current Phase
 
-- Implementation started: repo tooling merged; API and web
-  scaffolds in progress.
+- Foundations: repo tooling and API scaffold merged; web scaffold
+  and data model open with `ci` green.
 
 ## Current Goal
 
-- Merge the API scaffold, then the web scaffold.
+- Verify the Docker path, merge the web scaffold and the data
+  model, then start the auth API.
 
 ## Time Log
 
 Timebox: 4 hours including setup, tests and documentation.
-Specification time is not part of the timebox. One row per PR
-(plan in `ai-workflow-rules.md`).
+Specification time is not part of the timebox. Times in UTC on
+2026-12-19; work started at 15:15. GitHub numbers differ from the
+plan numbers because small fix PRs were inserted.
 
-Times in UTC on 2026-12-19. GitHub PR numbers differ from the
-plan numbers once a fix PR is inserted (GitHub #3 is a CI fix).
-
-| PR | Side | Opened | Merged | Elapsed |
-| -- | ---- | ------ | ------ | ------- |
-| 1  | repo | 15:26 | 15:27 | — |
-| 2  | api  | 15:29 | — | — |
-| fix | repo | CI: pin `setup-uv` | — | — |
-| 3  | web  | — | — | — |
-| 4  | api  | — | — | — |
-| 5  | api  | — | — | — |
-| 6  | web  | — | — | — |
-| 7  | api  | — | — | — |
-| 8  | web  | — | — | — |
-| 9  | api  | — | — | — |
-| 10 | web  | — | — | — |
-| 11 | web  | — | — | — |
-| 12 | repo | — | open (entry PR) | — |
+| Plan | GitHub | Side | Opened | Merged |
+| ---- | ------ | ---- | ------ | ------ |
+| 1    | #1     | repo | 15:26  | 15:26  |
+| 2    | #2     | api  | 15:29  | 15:38  |
+| fix  | #3     | repo | 15:33  | 15:33  |
+| fix  | #4     | repo | 15:40  | 15:41  |
+| 3    | #5     | web  | 15:46  | —      |
+| 4    | #6     | api  | 16:02  | —      |
+| fix  | #7     | repo | —      | —      |
 
 ## Completed
 
-- Context files: `project-overview.md`, `architecture.md`,
-  `code-standards.md`, `ui-context.md`, `ai-workflow-rules.md`.
-- Repository `jpsampaior/entrelacs` (public) and PR #1: CI with
-  change detection and the `ci` aggregate, husky, lint-staged,
-  commitlint, PR template, `db` service, `.env.example`.
+- Context files (spec).
+- Plan #1: CI with change detection and the `ci` aggregate,
+  husky, lint-staged, commitlint, PR template, `db` service,
+  `.env.example`.
+- Plan #2: FastAPI scaffold, settings, error envelope, `/health`,
+  OpenAPI export, Dockerfile, `api` service.
+- Fixes: `setup-uv` pinned to a full tag; web lint-staged tasks
+  run from `web/`.
 
 ## In Progress
 
-- Plan PR #2 `feat/02-api-scaffold` (GitHub #2).
-- Plan PR #3 `feat/03-web-scaffold`.
+- Plan #3 (GitHub #5): web scaffold; `ci` green, Docker path not
+  yet verified.
+- Plan #4 (GitHub #6): data model, migration, `scoring.py`, seed;
+  `ci` green (database tests run in CI).
+- `DEMO_PASSWORD` in `.env.example` (GitHub #7), needed by the
+  seed on container start.
 
 ## Next Up
 
-- PR #1 `chore/01-repo-tooling`, then #2–#12 in the order of the
-  PR plan in `ai-workflow-rules.md`.
+- Plan #5 `feat/05-auth-api`, then #6–#12 in the order of the PR
+  plan in `ai-workflow-rules.md`.
 
 ## Open Questions
 
@@ -112,6 +112,19 @@ plan numbers once a fix PR is inserted (GitHub #3 is a CI fix).
 
 ## Session Notes
 
+- Commits: several per PR, one per subject (author's request,
+  2026-12-19).
+- `scoring.py` landed with the data model (plan #4) because the
+  seed stores real scores.
+- The seed reads the shared demo password from `DEMO_PASSWORD`
+  instead of a literal (ruff S105, GitGuardian).
+- create-next-app 16.5 enables `cacheComponents` and
+  `partialPrefetching`; removed, since data loads in the browser.
+- shadcn 4 ships its own `cn` package instead of clsx +
+  tailwind-merge.
+- Docker Desktop needed WSL on the dev machine; until it runs,
+  the Docker path is verified in CI only where CI covers it.
+
 - `astral-sh/setup-uv` publishes no floating major tag, so CI pins
   it to a full version (`v10.4.2`); other actions use majors.
 - Starlette's `TestClient` requires `httpx2` (plain `httpx` is
@@ -135,3 +148,7 @@ plan numbers once a fix PR is inserted (GitHub #3 is a CI fix).
 - Claude Code (Opus 5.5): drafted all context files from the
   brief, the Entrelacs site CSS and the author's previous projects;
   awaiting João's review.
+- Claude Code (Opus 5.5): repo setup and PRs #1–#7 (tooling, API
+  scaffold, web scaffold, data model, seed). Checked with ruff,
+  pyright strict, pytest (locally and in CI), Next.js typecheck,
+  lint and build, and a local run of the `/api` rewrite.
