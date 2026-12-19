@@ -1,5 +1,5 @@
-import { CheckinScreen } from "@/features/checkin/checkin-screen"
+import { CheckinForm } from "@/features/checkin/checkin-form"
 
 export default function CheckinPage() {
-  return <CheckinScreen />
+  return <CheckinForm />
 }
