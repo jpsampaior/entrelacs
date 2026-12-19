@@ -8,6 +8,7 @@ from wellbeing.checkins.router import router as checkins_router
 from wellbeing.config import Settings, load_settings
 from wellbeing.db import create_db_engine, create_session_factory
 from wellbeing.errors import register_error_handlers
+from wellbeing.reports.router import router as reports_router
 
 
 class HealthResponse(BaseModel):
@@ -30,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(auth_router)
     app.include_router(checkins_router)
+    app.include_router(reports_router)
 
     @app.get("/health")
     def health() -> HealthResponse:
