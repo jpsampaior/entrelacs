@@ -17,4 +17,4 @@ RUN --mount=type=cache,target=/tmp/uv-cache uv sync --locked
 
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "wellbeing.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "alembic upgrade head && python -m wellbeing.seed && exec uvicorn wellbeing.main:create_app --factory --host 0.0.0.0 --port 8000"]
