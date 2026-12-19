@@ -4,12 +4,14 @@ from pathlib import Path
 import pytest
 from alembic import command
 from alembic.config import Config
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from sqlalchemy import Engine, create_engine, make_url, text
 from sqlalchemy.orm import Session
 
 from wellbeing.config import Settings, load_settings
+from wellbeing.db import get_session
 from wellbeing.main import create_app
 
 API_DIR = Path(__file__).resolve().parent.parent
@@ -67,3 +69,19 @@ def db_session(db_engine: Engine) -> Iterator[Session]:
         finally:
             session.close()
             transaction.rollback()
+
+
+@pytest.fixture
+def db_app(settings: Settings, db_session: Session) -> FastAPI:
+    app = create_app(settings)
+
+    def use_test_session() -> Iterator[Session]:
+        yield db_session
+
+    app.dependency_overrides[get_session] = use_test_session
+    return app
+
+
+@pytest.fixture
+def db_client(db_app: FastAPI) -> TestClient:
+    return TestClient(db_app)
