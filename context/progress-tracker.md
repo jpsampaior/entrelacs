@@ -38,7 +38,9 @@ were inserted.
 | 9    | #13    | api  | 16:40  | 16:41  |
 | 10   | #14    | web  | 16:45  | 16:46  |
 | 11   | #15    | web  | 16:48  | 16:51  |
-| 12   | #16    | repo | 16:58  | open (entry PR) |
+| 12   | #16    | repo | 16:58  | 16:55  |
+| entry | #17   | repo | 17:10  | open (entry PR) |
+| 13   | next   | web  | after the timebox | brand redesign |
 
 ## Completed
 
@@ -64,6 +66,13 @@ were inserted.
 - Plan #12: README; this tracker; entry PR.
 - Fixes: `setup-uv` pinned to a full tag; web lint-staged tasks
   run from `web/`; pytest runs inside the API image.
+- Plan #13 (after the 4-hour timebox, author's request): brand
+  redesign of every screen. Official Entrelacs logo and favicon,
+  navy app bar with navigation, split sign-in screen, numbered
+  questions with progress and a sticky action bar, score ring on
+  the result, history as one list with score bars, HR metrics in
+  one band with a privacy panel. The web image now copies
+  `public/`. `ui-context.md` rewritten to match.
 
 ## In Progress
 
@@ -167,11 +176,27 @@ were inserted.
 - Local tooling (2026-12-19): uv 0.14.0, Python 3.14.10 (via uv),
   Node 24.12, Docker 29.10. Development runs the API locally with
   uv against PostgreSQL in Docker; reviewers use Docker only.
-- The Hallmark design skill was reviewed and not adopted (João's
-  decision, 2026-12-19). Anti-slop rules live in `ui-context.md`
-  and the grep checks in `code-standards.md`.
+- The Hallmark design skill was first reviewed and not adopted;
+  later the same day João asked for it on the redesign (plan #13).
+  Its rules (tokens only, focus rings, no eyebrows or tracked
+  caps, no invented figures) and its `sloplint` linter were applied
+  to approved static mockups first; the skill itself is not
+  installed in the repo. The one remaining linter finding is the
+  seed name "Acme", kept on purpose.
+- Primary buttons are now pink like the site, in a darker shade
+  (`#D81B4C`) because white on `#E62154` is 4.46:1, below AA.
 
 ## AI Usage Log
+
+- Claude Code (Opus 5.5), plan #13: extracted the logo and brand
+  values from entrelacs.ai, built static HTML mockups for approval,
+  then applied them to `web/`. Checked with typecheck, lint,
+  Prettier, the style grep checks, the Docker build, the Playwright
+  journey (desktop and 375px, test unchanged) and manual runs of
+  every screen at 1280px and 375px as employee and HR. Bugs found
+  and fixed in those runs: logo missing from the image (`public/`
+  not copied), hover hiding the chosen answer, the scale clipped at
+  375px.
 
 - Claude Code (Opus 5.5): drafted all context files from the
   brief, the Entrelacs site CSS and the author's previous projects;
