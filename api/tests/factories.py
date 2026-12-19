@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from functools import cache
 
+from fastapi.testclient import TestClient
 from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
@@ -111,3 +112,10 @@ def make_submitted(
     session.add(checkin)
     session.flush()
     return checkin
+
+
+def log_in(client: TestClient, user: User) -> None:
+    response = client.post(
+        "/api/auth/login", json={"email": user.email, "password": KNOWN_PLAINTEXT}
+    )
+    assert response.status_code == 200
