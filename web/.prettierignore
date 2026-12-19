@@ -5,3 +5,4 @@ next-env.d.ts
 lib/api/schema.d.ts
 playwright-report
 test-results
+lib/api/openapi.json
