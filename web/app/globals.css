@@ -1,26 +1,93 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Generated components carry dark: classes; tie them to a class we never set
+   so the OS colour scheme cannot switch them on. */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-outfit), var(--font-dm-sans), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-heading: var(--heading);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-info-soft: var(--info-soft);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Brand tokens from entrelacs.ai; see context/ui-context.md. Light only. */
+:root {
+  --radius: 0.5rem;
+
+  --background: #fcfaf7;
+  --foreground: #0b0e14;
+  --card: #fcfcfd;
+  --card-foreground: #0b0e14;
+  --popover: #fcfcfd;
+  --popover-foreground: #0b0e14;
+  --primary: #16223b;
+  --primary-foreground: #f4f5f7;
+  --secondary: #e3e9f2;
+  --secondary-foreground: #16223b;
+  --muted: #f4f5f7;
+  --muted-foreground: #5b6377;
+  --accent: #e3e9f2;
+  --accent-foreground: #16223b;
+  --destructive: #c01243;
+  --border: #d3d7e0;
+  --input: #d3d7e0;
+  --ring: #16223b;
+
+  --brand: #e62154;
+  --brand-strong: #c01243;
+  --brand-soft: #fddce3;
+  --heading: #16223b;
+  --success: #027a48;
+  --success-soft: #ecfdf3;
+  --danger-soft: #fdebec;
+  --info-soft: #dfebff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
