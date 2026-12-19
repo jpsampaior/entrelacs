@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { DM_Sans, Outfit } from "next/font/google"
 import "./globals.css"
+import { Providers } from "./providers"
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${dmSans.variable} ${outfit.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   )
 }
