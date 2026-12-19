@@ -28,6 +28,36 @@ class AppError(Exception):
         self.message = message
 
 
+class UnauthenticatedError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            status.HTTP_401_UNAUTHORIZED,
+            ErrorCode.UNAUTHENTICATED,
+            "Sign in to continue.",
+        )
+
+
+class InvalidCredentialsError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            status.HTTP_401_UNAUTHORIZED,
+            ErrorCode.INVALID_CREDENTIALS,
+            "Email or password is incorrect.",
+        )
+
+
+class ForbiddenError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            status.HTTP_403_FORBIDDEN, ErrorCode.FORBIDDEN, "You cannot access this."
+        )
+
+
+class NotFoundError(AppError):
+    def __init__(self) -> None:
+        super().__init__(status.HTTP_404_NOT_FOUND, ErrorCode.NOT_FOUND, "Not found.")
+
+
 _HTTP_STATUS_CODES = {
     status.HTTP_401_UNAUTHORIZED: (ErrorCode.UNAUTHENTICATED, "Sign in to continue."),
     status.HTTP_403_FORBIDDEN: (ErrorCode.FORBIDDEN, "You cannot access this."),
