@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from wellbeing.config import Settings, load_settings
+from wellbeing.db import create_db_engine, create_session_factory
 from wellbeing.errors import register_error_handlers
 
 
@@ -21,6 +22,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/api/openapi.json" if docs else None,
     )
     app.state.settings = settings
+    app.state.session_factory = create_session_factory(
+        create_db_engine(settings.database_url)
+    )
     register_error_handlers(app)
 
     @app.get("/health")
