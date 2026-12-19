@@ -5,11 +5,12 @@ change.
 
 ## Current Phase
 
-- Specification complete. Implementation not started.
+- Implementation started: repo tooling merged; API and web
+  scaffolds in progress.
 
 ## Current Goal
 
-- Open PR #1 (repo tooling) once the repository is created.
+- Merge the API scaffold, then the web scaffold.
 
 ## Time Log
 
@@ -17,10 +18,14 @@ Timebox: 4 hours including setup, tests and documentation.
 Specification time is not part of the timebox. One row per PR
 (plan in `ai-workflow-rules.md`).
 
+Times in UTC on 2026-12-19. GitHub PR numbers differ from the
+plan numbers once a fix PR is inserted (GitHub #3 is a CI fix).
+
 | PR | Side | Opened | Merged | Elapsed |
 | -- | ---- | ------ | ------ | ------- |
-| 1  | repo | — | — | — |
-| 2  | api  | — | — | — |
+| 1  | repo | 15:26 | 15:27 | — |
+| 2  | api  | 15:29 | — | — |
+| fix | repo | CI: pin `setup-uv` | — | — |
 | 3  | web  | — | — | — |
 | 4  | api  | — | — | — |
 | 5  | api  | — | — | — |
@@ -36,10 +41,14 @@ Specification time is not part of the timebox. One row per PR
 
 - Context files: `project-overview.md`, `architecture.md`,
   `code-standards.md`, `ui-context.md`, `ai-workflow-rules.md`.
+- Repository `jpsampaior/entrelacs` (public) and PR #1: CI with
+  change detection and the `ci` aggregate, husky, lint-staged,
+  commitlint, PR template, `db` service, `.env.example`.
 
 ## In Progress
 
-- None.
+- Plan PR #2 `feat/02-api-scaffold` (GitHub #2).
+- Plan PR #3 `feat/03-web-scaffold`.
 
 ## Next Up
 
@@ -102,6 +111,13 @@ Specification time is not part of the timebox. One row per PR
   this exercise.
 
 ## Session Notes
+
+- `astral-sh/setup-uv` publishes no floating major tag, so CI pins
+  it to a full version (`v10.4.2`); other actions use majors.
+- Starlette's `TestClient` requires `httpx2` (plain `httpx` is
+  deprecated there), so the API dev group uses `httpx2`.
+- GitGuardian flags demo secrets written in `docker-compose.yml`;
+  the `api` service reads demo values from `.env.example` instead.
 
 - Brand tokens were read from the `:root` CSS variables of
   entrelacs.ai on 2026-12-19.
