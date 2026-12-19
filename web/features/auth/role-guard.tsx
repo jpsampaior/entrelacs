@@ -35,7 +35,7 @@ export function RoleGuard({
 
   if (me.isError) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <RequestError
           title="Couldn't load your account"
           message={errorMessage(me.error)}
